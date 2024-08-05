@@ -1,6 +1,9 @@
 Welcome to the gluex_root_analysis wiki!
 
-# Table of Content
+## DSelector Document
+For HOW-TO on downloading, building and enviroment setup, please check [GlueX wiki](https://halldweb.jlab.org/wiki/index.php/DSelector).
+
+## Table of Content
 - [Home](Home)
 - [Introduction](Introduction)
 - [The DSelector class structure](Class_structure#the-dselector-class-structure)
