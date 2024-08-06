@@ -1,4 +1,10 @@
 Welcome to the gluex_root_analysis wiki!
+This is a documentation for usage of the DSelector and gluex_root_analysis, along with examples of analysis code.
+The original LaTeX source is kept on [Overleaf](https://www.overleaf.com/project/5ca37385d3a0d471b3c1a430).
+
+---**The GlueX Software Group**
+
+***
 
 ## DSelector Document
 For HOW-TO on downloading, building and enviroment setup, please check [GlueX wiki](https://halldweb.jlab.org/wiki/index.php/DSelector).
