@@ -809,6 +809,29 @@ run-dependent multiplicitive factor should be applied, to correct for
 non-uniformities in the out-of-time peaks, which can be acccessed
 through `DAnalysisUtilities::Get_AccidentalScalingFactor()`. 
 ```cpp
+    TLorentzVector locVertex = dComboBeamWrapper->Get_X4_Measured();
+    float locRFTime = dComboWrapper->Get_RFTime();
+    TLorentzVector locBeamP4 = dComboBeamWrapper->Get_P4();
+    .....
+    float DT_RF = locVertex.T() - (locRFTime + (locVertex.Z() - dTargetCenter.Z())/29.9792458); 
+
+    // Now an event weight can be assigned:
+    //     if DT_RF = +/- 2ns within zero the beam photon is in time
+    //                        within  +-4, +-8, +-12, ... the beam photon is out of time
+    double weight = 1.;
+    if (TMath::Abs(DT_RF)>2.){   // TOFIX: should actually pull the real beam bunch spacing for this
+        weight = -0.125;         // -1/8
+        weight *= dAnalysisUtilities->Get_AccidentalScalingFactor();    // correct for correlation effects
+    }
+
+    // the weight then can be used to fill a histogram with the weight
+    // thereby automatically subtract accidental background
+    // for example, dEBeam->Fill(locBeamP4.E(), weight);
+\end{lstlisting}
+```
+
+A more sophisticated block of code is now implemented in DSelector template made by the executable \texttt{MakeDSelector}:
+```cpp
 		/********************* GET COMBO RF TIMING INFO *********************/
 		TLorentzVector locBeamX4_Measured = dComboBeamWrapper->Get_X4_Measured();
 		Double_t locBunchPeriod = dAnalysisUtilities.Get_BeamBunchPeriod(Get_RunNumber());
