@@ -830,7 +830,7 @@ through `DAnalysisUtilities::Get_AccidentalScalingFactor()`.
 \end{lstlisting}
 ```
 
-A more sophisticated block of code is now implemented in DSelector template made by the executable \texttt{MakeDSelector}:
+A more sophisticated block of code is now implemented in DSelector template made by the executable `MakeDSelector`:
 ```cpp
 		/********************* GET COMBO RF TIMING INFO *********************/
 		TLorentzVector locBeamX4_Measured = dComboBeamWrapper->Get_X4_Measured();
